@@ -688,13 +688,16 @@ class AdminController extends Controller
         $sheet->mergeCells('A' . $row . ':H' . $row);
         $sheet->freezePane('A2');
 
-        $writer   = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-        $tempFile = tempnam(sys_get_temp_dir(), 'xlsx_');
-        $writer->save($tempFile);
+        // Fișierul se trimite direct, fără fișier temporar — pe server folderul temp al sistemului
+        // poate să nu fie accesibil (open_basedir), ceea ce dădea eroare 500 la export
+        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
 
-        return response()->download($tempFile, $prefix . '.xlsx', [
-            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        ])->deleteFileAfterSend(true);
+        return response()->streamDownload(function () use ($writer) {
+            $writer->save('php://output');
+        }, $prefix . '.xlsx', [
+            'Content-Type'  => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Cache-Control' => 'no-store, no-cache',
+        ]);
     }
 
     private function exportCsv($contoare, string $prefix)
@@ -824,12 +827,15 @@ class AdminController extends Controller
         $sheet->mergeCells('A' . $row . ':I' . $row);
         $sheet->freezePane('A2');
 
-        $writer   = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-        $tempFile = tempnam(sys_get_temp_dir(), 'xlsx_');
-        $writer->save($tempFile);
+        // Fișierul se trimite direct, fără fișier temporar — pe server folderul temp al sistemului
+        // poate să nu fie accesibil (open_basedir), ceea ce dădea eroare 500 la export
+        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
 
-        return response()->download($tempFile, $prefix . '.xlsx', [
-            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        ])->deleteFileAfterSend(true);
+        return response()->streamDownload(function () use ($writer) {
+            $writer->save('php://output');
+        }, $prefix . '.xlsx', [
+            'Content-Type'  => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Cache-Control' => 'no-store, no-cache',
+        ]);
     }
 }
