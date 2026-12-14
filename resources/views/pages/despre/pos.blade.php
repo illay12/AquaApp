@@ -862,7 +862,7 @@
                             <p><strong>Antreprenor:</strong> Asociere S.C. TERMOPRO EDIL S.R.L Oradea (Lider) și S.C. EUROPAN PROD S.A. Pitești (Asociat)</p>
                             <p><strong>Obiectiv:</strong> Reabilitarea și extinderea rețelelor de distribuție și a sistemului de canalizare inclusiv stații de pompare în aglomerarea Tulcea.</p>
                             <div class="mt-3 p-2" style="background:#d1fae5;border-radius:8px;font-size:0.8rem;color:#065f46;">
-                                <i class="bi bi-check-circle-fill me-1"></i> <strong>Finalizat</strong>
+                                <i class="bi bi-check-circle-fill me-1"></i> <strong>Finalizat</strong> — PVRT nr. 10805/27.09.2023 și PVRF nr. 12268/07.10.2025
                             </div>
                             <div class="row g-3 mt-1">
                                 <div class="col-md-6">
@@ -997,8 +997,70 @@
                                 <div class="col-md-4"><div style="background:#f0f8ff;border-radius:10px;padding:0.75rem 1rem;"><div style="font-size:0.7rem;font-weight:700;color:#64748b;text-transform:uppercase;">Valoare după acte adiționale</div><div style="font-weight:700;color:var(--aqua-dark);">11.479.530,32 lei fără TVA</div></div></div>
                                 <div class="col-md-4"><div style="background:#e0f2fe;border-radius:10px;padding:0.75rem 1rem;"><div style="font-size:0.7rem;font-weight:700;color:#64748b;text-transform:uppercase;">Valoare plătită cu actualizare</div><div style="font-weight:700;color:var(--aqua-primary);">13.679.001,57 lei fără TVA</div></div></div>
                             </div>
+
+                            <p><strong>Obiectiv:</strong> Reabilitarea și extinderea rețelelor de distribuție și a sistemului de canalizare, inclusiv stații de pompare, în Isaccea și Măcin.</p>
+
+                            @php $cl10Ind = [
+                                'Măcin' => [
+                                    'Indicatori – furnizare apă' => [
+                                        ['Reabilitare rețele distribuție', '12,6 km', '7,6 km'],
+                                        ['Extindere rețele distribuție', '4,0 km', '0,5 km'],
+                                        ['Instalare contoare de apă', '1.192 buc.', '616 buc.'],
+                                    ],
+                                    'Indicatori – ape uzate / epurare' => [
+                                        ['Reabilitare rețele canalizare', '1,9 km', '0,4 km'],
+                                        ['Extindere rețele canalizare', '13,2 km', '5,9 km'],
+                                        ['Stații noi de pompare ape uzate', '1 stație', '1 stație'],
+                                    ],
+                                ],
+                                'Isaccea' => [
+                                    'Indicatori – furnizare apă' => [
+                                        ['Reabilitare rețele distribuție', '7,0 km', '2,8 km'],
+                                        ['Extindere rețele distribuție', '5,9 km', '1,7 km'],
+                                        ['Instalare contoare de apă', '547 buc.', '190 buc.'],
+                                    ],
+                                    'Indicatori – ape uzate / epurare' => [
+                                        ['Reabilitare rețele canalizare', '1,4 km', '2,3 km'],
+                                        ['Extindere rețele canalizare', '9,6 km', '3,8 km'],
+                                        ['Stații noi de pompare ape uzate', '1 stație', '1 stație'],
+                                    ],
+                                ],
+                            ]; @endphp
+                            <div class="row g-3 mt-1">
+                                @foreach($cl10Ind as $loc => $grupe)
+                                <div class="col-lg-6">
+                                    <p class="fw-bold mb-2" style="color:var(--aqua-dark);"><i class="bi bi-geo-alt-fill me-1" style="color:var(--aqua-primary);"></i>{{ $loc }}</p>
+                                    <div class="table-responsive" style="border-radius:10px;border:1px solid #e2e8f0;">
+                                        <table class="table mb-0" style="font-size:0.8rem;">
+                                            <thead>
+                                                <tr style="background:#e0f2fe;">
+                                                    <th class="px-2 py-2" style="color:var(--aqua-dark);">Indicator</th>
+                                                    <th class="px-2 py-2 text-center" style="color:var(--aqua-dark);white-space:nowrap;">POS</th>
+                                                    <th class="px-2 py-2 text-center" style="color:var(--aqua-dark);white-space:nowrap;">POIM</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach($grupe as $grupa => $randuri)
+                                                <tr style="background:#f0f8ff;">
+                                                    <td colspan="3" class="px-2 py-1 fw-bold" style="font-size:0.75rem;color:#64748b;">{{ $grupa }}</td>
+                                                </tr>
+                                                @foreach($randuri as $r)
+                                                <tr>
+                                                    <td class="px-2 py-1">{{ $r[0] }}</td>
+                                                    <td class="px-2 py-1 text-center fw-bold" style="white-space:nowrap;color:var(--aqua-primary);">{{ $r[1] }}</td>
+                                                    <td class="px-2 py-1 text-center" style="white-space:nowrap;">{{ $r[2] }}</td>
+                                                </tr>
+                                                @endforeach
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+
                             <div class="mt-3 p-2" style="background:#d1fae5;border-radius:8px;font-size:0.8rem;color:#065f46;">
-                                <i class="bi bi-check-circle-fill me-1"></i> <strong>Finalizat</strong>
+                                <i class="bi bi-check-circle-fill me-1"></i> <strong>Finalizat</strong> — PVRT nr. 10546/16.07.2024 (Măcin și Isaccea); PVRF nr. 12679/03.12.2026 (Măcin), PVRF nr. 12471/26.11.2026
                             </div>
                         </div>
                     </div>
